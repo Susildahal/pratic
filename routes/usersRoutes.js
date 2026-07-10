@@ -1,9 +1,10 @@
-import {createusers ,loginusers} from "../controllers/usersContollers.js"
+import {createusers ,loginusers ,deleteusers} from "../controllers/usersContollers.js"
 import express from "express"
 
 const userrouter = express.Router();
 
 userrouter.post("/", createusers);
 userrouter.post("/login", loginusers);
+userrouter.delete("/:_id", deleteusers);
 
 export default userrouter;

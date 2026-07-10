@@ -35,5 +35,25 @@ const createusers = async (req,resp) => {
     
  }
 
+ const deleteusers = async (req,resp) => {
+    try {
+const {id } = req.params;
+const userexist = await User.findById(id)
+if (!userexist) {
+    return resp.status(404).json({ error: "User not found" });
+}
+else {
+    await User.findByIdAndDelete(id);
+    resp.json({ message: "User deleted successfully" });
+}
+  
+    } catch (error) {
+        console.error("Error deleting user:", error);
+        resp.status(400).json({ error: error.message });
+    }
 
-export { createusers, loginusers };
+    
+ }
+
+
+export { createusers, loginusers, deleteusers };
