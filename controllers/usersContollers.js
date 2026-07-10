@@ -71,5 +71,16 @@ else {
     }
 }
 
+const logout = async (req,resp) => {
+    try {
+        
+    } catch (error) {
+        
+    }
+    
+}
+
+
+
 
 export { createusers, loginusers, deleteusers, updateusers };
