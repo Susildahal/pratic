@@ -44,7 +44,7 @@ if (!userexist) {
 }
 else {
     await User.findByIdAndDelete(id);
-    resp.json({ message: "User deleted successfully" });
+    resp.json({ message: "User deleted success" });
 }
   
     } catch (error) {
