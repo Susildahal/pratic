@@ -1,0 +1,39 @@
+import User from "../models/usersModels.js"
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken"
+
+const createusers = async (req,resp) => {
+    try {
+        const { name, email, password } = req.body;
+        console.log( "users was created with data:", req.body);
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const user = new User({ name, email, password: hashedPassword });
+        await user.save();
+        resp.status(201).json(user);
+    } catch (error) {
+        console.error("Error creating user:", error);
+        resp.status(400).json({ error: error.message });
+    }
+}
+ const loginusers = async (req,resp) => {
+    try {
+        const { email, password } = req.body;
+        const user = await User.findOne({ email });
+        if (!user) {
+            return resp.status(400).json({ error: "Invalid credentials" });
+        }
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return resp.status(400).json({ error: "Invalid credentials" });
+        }
+        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "1h" });
+        resp.json({ token });
+    } catch (error) {
+        console.error("Error logging in user:", error);
+        resp.status(400).json({ error: error.message });
+    }
+    
+ }
+
+
+export { createusers, loginusers };
