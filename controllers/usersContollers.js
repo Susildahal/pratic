@@ -56,4 +56,20 @@ else {
  }
 
 
-export { createusers, loginusers, deleteusers };
+ const updateusers = async (req,resp) => {
+    try {
+        const { id } = req.params;
+        const { name, email } = req.body;
+        const user = await User.findByIdAndUpdate(id, { name, email }, { new: true });
+        if (!user) {
+            return resp.status(404).json({ error: "User not found" });
+        }
+        resp.json(user);
+    } catch (error) {
+        console.error("Error updating user:", error);
+        resp.status(400).json({ error: error.message });
+    }
+}
+
+
+export { createusers, loginusers, deleteusers, updateusers };
